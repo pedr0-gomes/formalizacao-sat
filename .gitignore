@@ -1,0 +1,23 @@
+# Nota de aprendizado — privada, minha, não vai pro professor
+docs/aprendizado/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Java
+*.class
+target/
+out/
+bin/
+
+# Editores / SO
+.vscode/
+.idea/
+*.iml
+.DS_Store
+
+# Logs
+*.log
