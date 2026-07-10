@@ -1,6 +1,6 @@
 # CONTEXT.md — mapa do projeto
 
-Última atualização: 2026-07-04
+Última atualização: 2026-07-10
 
 ## O que é este projeto
 Trabalho de **Lógica para CC** (2026.1): formalizar **Star Battle** em lógica
@@ -52,49 +52,42 @@ conteúdo. `docs/aprendizado/` é gitignored: a nota-sombra é minha, não é en
 | Referência reusável | `docs/referencia/formalizacao-proposicional.md` | material do prof: CNF/DNF, DIMACS, Tseitin, SAT solvers |
 | Aprendizado (privado) | `docs/aprendizado/nota-sombra-sat.md` | nota-sombra do `/aprender` nas minhas palavras (7 blocos) |
 | Governança | `CLAUDE.md`, `CONTEXT.md` | o "como", não um bloco |
-| Entregável (sai) | `docs/entrega/*` + `src/*` | relatório + gerador avaliados pelo professor |
+| Entregável (sai) | `docs/entrega/*` | relatório + instâncias `.cnf` + saídas do solver |
+| Entregável (sai) | `src/gerador.py` | gerador DIMACS — recebe grid `.txt`, emite CNF na stdout |
 
 ## Onde está / próximo passo
 ```
-Aprender ✓ → Formalizar Star Battle ✓ → Gerador DIMACS (próximo) → Experimentos SAT/UNSAT → Relatório
+Aprender ✓ → Formalizar Star Battle ✓ → Gerador DIMACS ✓ → Experimentos SAT/UNSAT (próximo) → Relatório
 ```
 - **Aprender ✓** — CNF→SAT rodou via `/aprender`; formalizei coloração de grafos e
   Sudoku do zero e derivei a codificação mínima. Nota-sombra em `docs/aprendizado/`.
 - **Formalizar Star Battle ✓** (2026-07-06, socrático) — variáveis (`N²`), 5 famílias
   de cláusulas, contagem e a redundância do `at-least-one` re-derivada. Registrado em
   `docs/construcao/formalizacao.md` (base da Seção 2 do relatório + spec do gerador).
-- **Próximo: gerador DIMACS** (produção, loop guiado) — implementar a §formalização;
-  recebe `N` + mapa de regiões, emite `.cnf` na saída padrão, checa `p cnf N M`.
+- **Gerador DIMACS ✓** (2026-07-10, loop guiado) — `src/gerador.py`; recebe grid N×N
+  de IDs em `.txt`, emite DIMACS CNF na saída padrão. Validado no kissat com grid 4×4.
+- **Próximo: experimentos SAT/UNSAT** — construir 2–3 instâncias reais de Star Battle
+  (ao menos uma SAT e uma UNSAT), rodar no kissat, registrar saída e análise.
 
 ## Decisões / pendências
-- **Stack do gerador — a decidir.** Python é o natural pra emitir DIMACS; os outros
-  trabalhos de uni são Java. Decisão minha, na hora de codar.
-- **SAT solver — a escolher.** MiniSat / Glucose / CaDiCaL (qualquer um lê DIMACS).
+- ~~**Stack do gerador**~~ — **Python** (decidido 2026-07-09).
+- ~~**Formato do mapa de regiões**~~ — **grid N×N de IDs em `.txt`** (decidido 2026-07-09). Cada linha tem N inteiros separados por espaço; o ID da região é o valor da célula.
+- ~~**SAT solver — a escolher.**~~ — **kissat** (decidido 2026-07-10). `sudo apt install kissat`; uso: `python3 src/gerador.py grid.txt | kissat`.
 - **Instâncias — construir 2–3 layouts de região** (ao menos uma SAT e uma UNSAT) pros
   experimentos. É dado, não técnica.
 - ~~**Email pro professor** + confirmação do problema~~ — **resolvido por Pedro em
   2026-07-04**. Star Battle está de pé; administrativo fora do caminho crítico.
 
 ## ▶ Retomar
-**Etapa [1] — Formalização ✓ concluída** (2026-07-06). Está toda em
-`docs/construcao/formalizacao.md`. Próximo marco: **etapa [2] — gerador DIMACS**
-(peso 20%, produção/loop guiado).
+**Etapa [3] — Experimentos SAT/UNSAT.**
 
-Antes de codar, duas decisões abertas (ver "Decisões / pendências"):
-1. **Stack** — Python é o natural pra emitir DIMACS (rubric recomenda); decisão minha.
-2. **Formato do mapa de regiões** — como a instância descreve `R_r` na entrada.
+Gerador concluído em `src/gerador.py`. Kissat instalado. Comando:
+`python3 src/gerador.py <grid.txt> | kissat`
 
-O gerador implementa a §formalização: recebe `N` + regiões, emite `.cnf` na saída
-padrão, com sanidade do header `p cnf N M` (contar `M` = fórmula da §3 e conferir).
-Emitir **duas variantes** (mínima / ingênua) pra validar a redundância no solver —
-é o teste-oráculo da §5 e alimenta a Seção 5 do relatório.
-
-<!-- retomar:auto:start -->
-## ▶ Retomar
-Começar etapa [1] — Formalização do Star Battle (peso 25%, socrático) — derivando variáveis, famílias de cláusulas e checagem de redundância do `at-least-one`.
-
-- **Sessão (2026-07-04 11:01, auto):** sessão de orientação — Pedro pediu mapa completo do problema e da trajetória. Administrativo (email pro prof + confirmação do Star Battle) confirmado resolvido por Pedro. Nenhum artefato técnico criado; trabalho intelectual não iniciado.
-- **Decisões da sessão:** administrativo resolvido; Star Battle confirmado como problema de entrega; próxima sessão abre em [1].
-- **Arquivos quentes:** `docs/enunciado/trabalho.md` — rubric do prof (pesos, formato, Seção 1 define o que a formalização deve ter); `docs/aprendizado/nota-sombra-sat.md` — nota-sombra do aprender (ponto de partida para a transferência das técnicas).
-- **Fila de destilação (aplicar com Pedro):** vazia
-<!-- retomar:auto:end -->
+**O que falta para os experimentos:**
+- Construir 2–3 grids reais de Star Battle em `docs/construcao/` (arquivo `.txt`)
+- `docs/construcao/grid_4x4.txt` já existe — 4 regiões 2×2, deu SAT; serve de baseline.
+- Para UNSAT: colocar duas regiões inteiramente na mesma coluna (ambas precisam de estrela
+  naquela coluna → viola at-most-one por coluna). Exemplo: regiões 1 e 2 só em coluna 1.
+- Registrar saída do kissat: resultado, modelo decodificado, `conflicts` e `process-time`
+- Comparar instâncias (dificuldade, tamanho)
