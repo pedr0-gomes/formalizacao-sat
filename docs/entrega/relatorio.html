@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Formalização do Star Battle em SAT</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="/dev/stdin" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Formalização do Star Battle em SAT</h1>
+</header>
+<h1
+id="formalização-do-star-battle-em-lógica-proposicional-e-sat">Formalização
+do Star Battle em Lógica Proposicional e SAT</h1>
+<p><strong>Disciplina:</strong> Lógica para Ciência da Computação<br />
+<strong>Professor:</strong> Luis Henrique Bustamante<br />
+<strong>Aluno:</strong> Pedro Gomes Sampaio<br />
+<strong>Repositório:</strong>
+https://github.com/pedr0-gomes/formalizacao-sat<br />
+<strong>Data:</strong> julho de 2026</p>
+<hr />
+<h2 id="introdução">1. Introdução</h2>
+<p><strong>Star Battle</strong> (Batalha Estelar) é um puzzle
+combinatório publicado regularmente em revistas de lógica. Uma instância
+consiste em um tabuleiro <code>N×N</code> dividido em <code>N</code>
+regiões de formato arbitrário. O objetivo é posicionar exatamente
+<strong>uma estrela por linha, uma por coluna e uma por região</strong>,
+com a restrição adicional de que nenhum par de estrelas pode ocupar
+células adjacentes — incluindo diagonais (movimento de rei no
+xadrez).</p>
+<p>O puzzle é interessante do ponto de vista computacional por duas
+razões. Primeiro, combina dois padrões clássicos de codificação SAT: o
+<strong>exatamente-um por escopo</strong> (linha, coluna, região), que
+aparece no Sudoku, e a <strong>exclusão de par adjacente</strong> por
+grafo de vizinhança, que aparece na coloração de grafos. Resolver o Star
+Battle equivale a encontrar um modelo que satisfaz simultaneamente essas
+duas famílias de restrições — tarefa natural para um SAT solver.
+Segundo, o problema pertence à classe NP-completa: verificar que uma
+proposta de solução é válida é polinomial, mas encontrar uma solução
+requer, em geral, busca combinatória exponencial no pior caso.</p>
+<p>O trabalho formaliza o Star Battle em Forma Normal Conjuntiva (FNC),
+implementa um gerador de instâncias no formato DIMACS e experimenta o
+solver kissat em cinco instâncias de tamanhos crescentes.</p>
+<hr />
+<h2 id="formalização">2. Formalização</h2>
+<h3 id="variáveis-proposicionais">2.1 Variáveis proposicionais</h3>
+<p>Para uma grade <code>N×N</code>, define-se uma variável booleana por
+célula:</p>
+<blockquote>
+<p><strong>s_{i,j}</strong> é verdadeira se e somente se há uma estrela
+na célula <code>(i, j)</code>.</p>
+</blockquote>
+<p>com <code>i, j ∈ {1, …, N}</code>. A codificação numérica para o
+formato DIMACS usa a bijeção:</p>
+<pre><code>s_{i,j}  →  N·(i − 1) + j</code></pre>
+<p>que mapeia as <code>N²</code> variáveis para os inteiros
+<code>1, 2, …, N²</code> sem colisão. Sanidade:
+<code>s_{1,1} → 1</code>, <code>s_{1,N} → N</code>,
+<code>s_{N,N} → N²</code>.</p>
+<p><strong>Total: N² variáveis.</strong></p>
+<p>A variável proposicional distingue diretamente os dois estados da
+célula (estrela/vazia) e não precisa de índice de valor adicional — ao
+contrário do Sudoku, onde cada célula <code>(i,j)</code> tem
+<code>N</code> estados possíveis e exige <code>N³</code> variáveis.</p>
+<h3 id="famílias-de-cláusulas">2.2 Famílias de cláusulas</h3>
+<p>Seja <code>R_r ⊆ {1,…,N}²</code> o conjunto de células da região
+<code>r</code>, com <code>r ∈ {1,…,N}</code>. As regiões formam uma
+<strong>partição</strong> da grade (dado da instância).</p>
+<p>As restrições do puzzle se traduzem em cinco famílias de cláusulas em
+FNC:</p>
+<hr />
+<p><strong>Família A — at-least-one por coluna (âncora)</strong></p>
+<pre><code>Para cada coluna j ∈ {1,…,N}:    s_{1,j} ∨ s_{2,j} ∨ … ∨ s_{N,j}</code></pre>
+<p>Garante que cada coluna tem ao menos uma estrela. É a <strong>âncora
+de existência</strong>: impede que o solver retorne a grade vazia como
+solução (ver §2.3).</p>
+<hr />
+<p><strong>Família B — at-most-one por linha</strong></p>
+<pre><code>Para cada linha i e par j &lt; j&#39;:    ¬s_{i,j} ∨ ¬s_{i,j&#39;}</code></pre>
+<p>Garante que cada linha tem no máximo uma estrela. Para cada linha,
+gera <code>C(N,2) = N(N−1)/2</code> cláusulas binárias.</p>
+<hr />
+<p><strong>Família C — at-most-one por coluna</strong></p>
+<pre><code>Para cada coluna j e par i &lt; i&#39;:    ¬s_{i,j} ∨ ¬s_{i&#39;,j}</code></pre>
+<p>Garante que cada coluna tem no máximo uma estrela. Mesma contagem da
+família B.</p>
+<hr />
+<p><strong>Família D — at-most-one por região</strong></p>
+<pre><code>Para cada região r e par de células {(i,j), (i&#39;,j&#39;)} ⊆ R_r:    ¬s_{i,j} ∨ ¬s_{i&#39;,j&#39;}</code></pre>
+<p>Garante que cada região tem no máximo uma estrela. Gera
+<code>C(|R_r|, 2)</code> cláusulas por região.</p>
+<hr />
+<p><strong>Família E — não-adjacência (movimento de rei)</strong></p>
+<pre><code>Para cada par de células king-adjacentes (i,j), (i&#39;,j&#39;):    ¬s_{i,j} ∨ ¬s_{i&#39;,j&#39;}</code></pre>
+<p>Dois células são king-adjacentes se <code>|i − i'| ≤ 1</code>,
+<code>|j − j'| ≤ 1</code> e <code>(i,j) ≠ (i',j')</code>. Isso
+corresponde aos 8 vizinhos de uma célula interior. Cada par é contado
+uma vez (sentido fixo: <code>i' &gt; i</code>, ou <code>i' = i</code> e
+<code>j' &gt; j</code>).</p>
+<hr />
+<h3 id="redundância-do-at-least-one-resultado-central">2.3 Redundância
+do at-least-one — resultado central</h3>
+<p>A fórmula completa inclui apenas <strong>um</strong>
+<code>at-least-one</code> (família A). Os <code>at-least-one</code> por
+linha e por região são <strong>redundantes</strong> e podem ser omitidos
+sem perda de soluções.</p>
+<p>O argumento usa o <strong>princípio da casa dos pombos</strong> em
+dois passos:</p>
+<ol type="1">
+<li><p>A família A garante ao menos uma estrela por coluna → ao menos
+<code>N</code> estrelas na grade. A família C garante no máximo uma por
+coluna → <strong>exatamente</strong> <code>N</code> estrelas.</p></li>
+<li><p>Com <code>N</code> estrelas distribuídas em <code>N</code> linhas
+com no máximo uma por linha (família B): se alguma linha tivesse zero,
+as <code>N</code> estrelas ocupariam apenas <code>N−1</code> linhas, mas
+cada linha aceita no máximo uma — contradição. Logo toda linha tem
+exatamente uma. O <code>at-least-one</code> por <strong>linha</strong> é
+consequência de A + B + C.</p></li>
+<li><p>O mesmo argumento se repete para as regiões: <code>N</code>
+estrelas, <code>N</code> regiões, no máximo uma por região (família D) →
+exatamente uma por região. O <code>at-least-one</code> por
+<strong>região</strong> é consequência de A + C + D.</p></li>
+</ol>
+<p>Caem <strong>2 dos 3</strong> <code>at-least-one</code>. Não os três:
+sem nenhuma âncora, a grade vazia satisfaz todas as restrições
+<code>at-most-one</code> e não-adjacência trivialmente — o solver
+retornaria zero estrelas como “solução”. Pelo menos um
+<code>at-least-one</code> é necessário para fixar a existência das
+<code>N</code> estrelas.</p>
+<p><strong>Contraste com o Sudoku.</strong> No Sudoku existe uma família
+separada de restrição de célula (cada célula deve ter exatamente um
+valor), que age como âncora externa e faz cair os três
+<code>at-least-one</code> de escopo. No Star Battle não há restrição de
+célula — uma célula pode ficar vazia —, então um
+<code>at-least-one</code> de escopo é <em>promovido a âncora</em> e
+permanece. O argumento do Sudoku (preenchimento total + no-máximo-um)
+não se aplica diretamente; a conclusão sobrevive por contagem cruzada
+entre eixos.</p>
+<h3 id="contagem-de-cláusulas">2.4 Contagem de cláusulas</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Família</th>
+<th>Cláusula</th>
+<th>Quantidade</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A — at-least-one coluna</td>
+<td>comprimento N</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td>B — at-most-one linha</td>
+<td>binárias</td>
+<td>N²(N−1)/2</td>
+</tr>
+<tr class="odd">
+<td>C — at-most-one coluna</td>
+<td>binárias</td>
+<td>N²(N−1)/2</td>
+</tr>
+<tr class="even">
+<td>D — at-most-one região</td>
+<td>binárias</td>
+<td>Σ_r C(|R_r|, 2)</td>
+</tr>
+<tr class="odd">
+<td>E — não-adjacência</td>
+<td>binárias</td>
+<td>2(N−1)(2N−1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total de cláusulas:</strong></p>
+<pre><code>N  +  N²(N−1)  +  Σ_r |R_r|(|R_r|−1)/2  +  2(N−1)(2N−1)</code></pre>
+<p>A contagem de E por tipo de aresta king (sem dupla contagem):
+horizontais <code>N(N−1)</code> + verticais <code>N(N−1)</code> +
+diagonais-↘ <code>(N−1)²</code> + diagonais-↙ <code>(N−1)²</code> =
+<code>2(N−1)(2N−1)</code>.</p>
+<p>O termo D depende dos tamanhos <code>|R_r|</code>, que são dados da
+instância — não se expressam em <code>N</code> puro, de forma análoga ao
+número de arestas na coloração de grafos, que depende da topologia do
+grafo e não apenas do número de vértices.</p>
+<p><strong>Verificação empírica (N=4, regiões 2×2):</strong></p>
+<pre><code>N=4, |R_r|=4 para todos os r:
+A: 4
+B: 4·6 = 24
+C: 24
+D: 4·C(4,2) = 4·6 = 24
+E: 2·3·7 = 42
+Total esperado: 4+24+24+24+42 = 118   ✓  (cabeçalho DIMACS: p cnf 16 118)</code></pre>
+<hr />
+<h2 id="implementação">3. Implementação</h2>
+<p>O gerador está em <code>src/gerador.py</code> e foi escrito em
+Python. Recebe o caminho de um arquivo <code>.txt</code> descrevendo a
+grade e emite o DIMACS CNF na saída padrão:</p>
+<pre><code>python3 src/gerador.py grid.txt | kissat</code></pre>
+<h3 id="formato-de-entrada">3.1 Formato de entrada</h3>
+<p>O arquivo de entrada é uma grade <code>N×N</code> de inteiros
+separados por espaço, onde cada valor identifica a região da célula (1 a
+N):</p>
+<pre><code>1 1 2 2
+1 1 2 2
+3 3 4 4
+3 3 4 4</code></pre>
+<p>O tamanho N é inferido pelo número de linhas. A função
+<code>parse_grid</code> lê o arquivo e retorna um dicionário
+<code>{id_região → [(i, j), …]}</code>.</p>
+<h3 id="função-de-codificação">3.2 Função de codificação</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> var(i, j, N):</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> N <span class="op">*</span> (i <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> j</span></code></pre></div>
+<p>Bijeção direta da fórmula da Seção 2.1. Usada em toda geração de
+cláusulas.</p>
+<h3 id="geração-das-famílias">3.3 Geração das famílias</h3>
+<p>Cada família é uma função separada que retorna uma lista de cláusulas
+(cada cláusula é uma lista de inteiros com sinal):</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clauses_A(N):          <span class="co"># at-least-one por coluna</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [[var(i,j,N) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,N<span class="op">+</span><span class="dv">1</span>)] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,N<span class="op">+</span><span class="dv">1</span>)]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clauses_B(N):          <span class="co"># at-most-one por linha</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    clauses <span class="op">=</span> []</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, N<span class="op">+</span><span class="dv">1</span>):</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, N):</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> jp <span class="kw">in</span> <span class="bu">range</span>(j<span class="op">+</span><span class="dv">1</span>, N<span class="op">+</span><span class="dv">1</span>):</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>                clauses.append([<span class="op">-</span>var(i,j,N), <span class="op">-</span>var(i,jp,N)])</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> clauses</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clauses_D(regions, N): <span class="co"># at-most-one por região</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    clauses <span class="op">=</span> []</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> cells <span class="kw">in</span> regions.values():</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> v <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(cells)<span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>            i,j <span class="op">=</span> cells[v]</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> vp <span class="kw">in</span> <span class="bu">range</span>(v<span class="op">+</span><span class="dv">1</span>, <span class="bu">len</span>(cells)):</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>                i2,j2 <span class="op">=</span> cells[vp]</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>                clauses.append([<span class="op">-</span>var(i,j,N), <span class="op">-</span>var(i2,j2,N)])</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> clauses</span></code></pre></div>
+<p>As famílias C e E seguem o mesmo padrão. A função
+<code>emit_dimacs</code> escreve o cabeçalho <code>p cnf N² M</code> e
+cada cláusula terminada em <code>0</code>, conforme o formato
+DIMACS.</p>
+<h3 id="verificação-de-sanidade">3.4 Verificação de sanidade</h3>
+<p>O número de cláusulas <code>M</code> declarado no cabeçalho é
+calculado automaticamente pelo <code>len(clauses)</code> em
+<code>emit_dimacs</code>, de forma que cabeçalho e conteúdo são sempre
+consistentes. O kissat rejeita arquivos com contagens divergentes.</p>
+<hr />
+<h2 id="experimentação">4. Experimentação</h2>
+<p>Todas as instâncias foram geradas por <code>src/gerador.py</code> e
+executadas com:</p>
+<pre><code>python3 src/gerador.py &lt;grid.txt&gt; | kissat</code></pre>
+<p>As saídas completas estão em <code>docs/entrega/saidas/</code>.</p>
+<h3 id="tabela-de-resultados">4.1 Tabela de resultados</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 3%" />
+<col style="width: 9%" />
+<col style="width: 3%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Grade</th>
+<th>N</th>
+<th>Variáveis</th>
+<th>Cláusulas</th>
+<th>Resultado</th>
+<th>Conflitos</th>
+<th>Propagações</th>
+<th>Tempo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>grid_01_4x4_sat</td>
+<td>4</td>
+<td>16</td>
+<td>118</td>
+<td><strong>SAT</strong></td>
+<td>0</td>
+<td>194</td>
+<td>&lt; 0,01 s</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>grid_02_4x4_unsat</td>
+<td>4</td>
+<td>16</td>
+<td>130</td>
+<td><strong>UNSAT</strong></td>
+<td>0</td>
+<td>202</td>
+<td>&lt; 0,01 s</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>grid_03_5x5_sat</td>
+<td>5</td>
+<td>25</td>
+<td>227</td>
+<td><strong>SAT</strong></td>
+<td>0</td>
+<td>45</td>
+<td>&lt; 0,01 s</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>grid_04_5x5_unsat</td>
+<td>5</td>
+<td>25</td>
+<td>261</td>
+<td><strong>UNSAT</strong></td>
+<td>0</td>
+<td>403</td>
+<td>&lt; 0,01 s</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>grid_05_6x6_sat</td>
+<td>6</td>
+<td>36</td>
+<td>393</td>
+<td><strong>SAT</strong></td>
+<td>13</td>
+<td>810</td>
+<td>0,01 s</td>
+</tr>
+</tbody>
+</table>
+<h3 id="descrição-das-instâncias">4.2 Descrição das instâncias</h3>
+<p><strong>Instância 1 — 4×4 SAT (baseline)</strong><br />
+Quatro regiões 2×2 (quadrantes). Layout simétrico, solução esperada
+analiticamente.</p>
+<pre><code>1 1 2 2
+1 1 2 2
+3 3 4 4
+3 3 4 4</code></pre>
+<p><strong>Instância 2 — 4×4 UNSAT (conflito de coluna)</strong><br />
+Regiões 1 e 2 têm células exclusivamente na coluna 1 (R1 =
+{(1,1),(3,1)}, R2 = {(2,1),(4,1)}). Cada região exige uma estrela na
+coluna 1; a família C proíbe duas estrelas na mesma coluna. Conflito
+estrutural imediato.</p>
+<pre><code>1 3 3 4
+2 3 3 4
+1 3 3 4
+2 3 3 4</code></pre>
+<p><strong>Instância 3 — 5×5 SAT</strong><br />
+Cinco regiões conectadas de formato irregular.</p>
+<pre><code>1 1 2 2 2
+1 1 2 3 3
+4 1 2 3 3
+4 4 5 5 3
+4 4 5 5 5</code></pre>
+<p><strong>Instância 4 — 5×5 UNSAT (conflito de linha)</strong><br />
+Regiões 1 e 2 têm células exclusivamente na linha 1 (R1 = {(1,1),(1,2)},
+R2 = {(1,3),(1,4)}). Conflito análogo ao da instância 2, no eixo da
+linha.</p>
+<pre><code>1 1 2 2 3
+4 4 4 4 3
+4 5 5 4 3
+4 5 5 4 3
+4 4 4 4 3</code></pre>
+<p><strong>Instância 5 — 6×6 SAT</strong><br />
+Seis regiões de tamanhos variados (4 a 8 células).</p>
+<pre><code>1 1 2 2 3 3
+1 2 2 2 3 3
+1 4 4 4 4 3
+5 4 4 4 6 6
+5 5 4 6 6 6
+5 5 5 6 6 6</code></pre>
+<h3 id="soluções-reconstruídas-instâncias-sat">4.3 Soluções
+reconstruídas (instâncias SAT)</h3>
+<p>O modelo retornado pelo kissat é uma linha <code>v</code> com os
+literais de todas as variáveis. A solução é reconstruída identificando
+as variáveis positivas e aplicando a bijeção inversa
+<code>s_{i,j} = var^{-1}(k)</code>: <code>i = ⌈k/N⌉</code>,
+<code>j = k − N·(i−1)</code>.</p>
+<p><strong>Instância 1 (4×4)</strong> — vars positivas:
+<code>3, 5, 12, 14</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Variável</th>
+<th>(i, j)</th>
+<th>Região</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>(1, 3)</td>
+<td>R2</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>(2, 1)</td>
+<td>R1</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>(3, 4)</td>
+<td>R4</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>(4, 2)</td>
+<td>R3</td>
+</tr>
+</tbody>
+</table>
+<p>Verificação: linhas {1,2,3,4} ✓ · colunas {3,1,4,2} ✓ · regiões
+{R2,R1,R4,R3} ✓ · adjacência: |Δcol| ∈ {2,3,2} ✓</p>
+<pre><code>. . ★ .
+★ . . .
+. . . ★
+. ★ . .</code></pre>
+<p><strong>Instância 3 (5×5)</strong> — vars positivas:
+<code>1, 8, 15, 17, 24</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Variável</th>
+<th>(i, j)</th>
+<th>Região</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>(1, 1)</td>
+<td>R1</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>(2, 3)</td>
+<td>R2</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>(3, 5)</td>
+<td>R3</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td>(4, 2)</td>
+<td>R4</td>
+</tr>
+<tr class="odd">
+<td>24</td>
+<td>(5, 4)</td>
+<td>R5</td>
+</tr>
+</tbody>
+</table>
+<p>Verificação: linhas {1,2,3,4,5} ✓ · colunas {1,3,5,2,4} ✓ · regiões
+{R1–R5} ✓ · adjacência: |Δcol| ∈ {2,2,3,2} ✓</p>
+<pre><code>★ . . . .
+. . ★ . .
+. . . . ★
+. ★ . . .
+. . . ★ .</code></pre>
+<p><strong>Instância 5 (6×6)</strong> — vars positivas:
+<code>4, 7, 18, 21, 29, 32</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Variável</th>
+<th>(i, j)</th>
+<th>Região</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>(1, 4)</td>
+<td>R2</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>(2, 1)</td>
+<td>R1</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>(3, 6)</td>
+<td>R3</td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td>(4, 3)</td>
+<td>R4</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>(5, 5)</td>
+<td>R6</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>(6, 2)</td>
+<td>R5</td>
+</tr>
+</tbody>
+</table>
+<p>Verificação: linhas {1–6} ✓ · colunas {4,1,6,3,5,2} ✓ · regiões
+{R2,R1,R3,R4,R6,R5} ✓ · adjacência: |Δcol| ∈ {3,5,3,2,3} ✓</p>
+<pre><code>. . . ★ . .
+★ . . . . .
+. . . . . ★
+. . ★ . . .
+. . . . ★ .
+. ★ . . . .</code></pre>
+<p><em>Observação:</em> o solver encontrou uma solução diferente da que
+foi projetada no layout do grid, confirmando que a instância 5 tem
+múltiplas soluções — comportamento esperado para um puzzle sem
+configuração determinística única.</p>
+<hr />
+<h2 id="análise-e-conclusão">5. Análise e Conclusão</h2>
+<h3 id="escalonamento">5.1 Escalonamento</h3>
+<p>Variáveis crescem como <code>N²</code> (16 → 25 → 36) e cláusulas
+crescem mais rápido — de 118 (N=4) a 393 (N=6). O crescimento é dominado
+pelas famílias de pares <code>at-most-one</code> (B + C + D), que somam
+<code>O(N⁴)</code> no pior caso. A família E adiciona <code>O(N²)</code>
+cláusulas e contribui pouco para o total.</p>
+<p>As instâncias UNSAT têm mais cláusulas que as SAT de mesmo N (130
+&gt; 118 e 261 &gt; 227) porque os layouts de conflito geram regiões
+menores e mais fragmentadas, aumentando a contagem da família D.</p>
+<h3 id="zero-conflitos-nas-instâncias-14-bcp-suficiente">5.2 Zero
+conflitos nas instâncias 1–4: BCP suficiente</h3>
+<p>Nas quatro primeiras instâncias, o kissat decidiu sem busca — a
+<strong>propagação unitária</strong> (BCP, <em>boolean constraint
+propagation</em>) foi suficiente para inferir todos os valores.</p>
+<p>Para as instâncias <strong>UNSAT</strong> (2 e 4), isso é esperado: o
+conflito é estrutural e raso. Assim que o solver começa a propagar as
+cláusulas das famílias A e C, uma unidade força a estrela de R1 na
+coluna 1 (ou linha 1), o que propaga uma negação que entra em conflito
+direto com a estrela obrigatória de R2 no mesmo escopo. Nenhuma escolha
+de <em>branching</em> é necessária.</p>
+<p>Para as instâncias <strong>SAT</strong> (1 e 3), 0 conflitos
+significa que BCP propagou até uma solução completa sem nenhum
+<em>backtrack</em> — a estrutura da fórmula força o modelo de forma
+determinística a partir das cláusulas unitárias iniciais. Fórmulas com
+essa propriedade são chamadas <em>horn-satisfiable</em> ou, mais
+precisamente, dizem-se resolvíveis por <em>unit propagation alone</em>;
+sua satisfatibilidade é decidível em tempo linear.</p>
+<h3 id="treze-conflitos-na-instância-5-primeiro-dpll-real">5.3 Treze
+conflitos na instância 5: primeiro DPLL real</h3>
+<p>O grid 6×6 é o único caso onde o solver precisou de busca efetiva —
+13 backtrackings antes de encontrar a solução. Isso indica que a fórmula
+tem <strong>ambiguidade suficiente</strong> para que BCP não resolva:
+após propagar as implicações diretas, resta escolha genuína entre
+atribuições igualmente consistentes. O solver faz uma escolha, detecta
+contradição, reverte e tenta outra — o loop central do algoritmo
+DPLL.</p>
+<p>O número baixo (13) ainda classifica a instância como trivial em
+escala absoluta, mas é um <strong>salto qualitativo</strong>: pela
+primeira vez o mecanismo de busca do DPLL foi acionado. Instâncias
+maiores (N=8, N=10) provavelmente exibiriam crescimento exponencial nos
+conflitos, refletindo a dificuldade NP-completa do problema.</p>
+<h3 id="simetria-versus-irregularidade">5.4 Simetria versus
+irregularidade</h3>
+<p>O grid 5×5 SAT (0 conflitos, 45 propagações) foi <em>mais fácil</em>
+que o 4×4 SAT (0 conflitos, 194 propagações), apesar de ser maior. A
+causa provável é a distribuição das regiões: as regiões irregulares do
+5×5 geram mais cláusulas D que propagam fortemente (cada par de células
+intra-região é uma cláusula), enquanto as quatro regiões 2×2 do 4×4
+geram menos propagação forçada por unidade estrutural e exigem mais
+trabalho de BCP antes de fixar o modelo completo.</p>
+<h3 id="eficiência-da-formalização">5.5 Eficiência da formalização</h3>
+<p>A formalização com a redução do <code>at-least-one</code> elimina
+<code>2N</code> cláusulas de comprimento N (ao-menos-um por linha e por
+região) sem alterar o conjunto de soluções. A economia é modesta em
+termos de contagem absoluta, mas demonstra um princípio importante:
+cláusulas redundantes não afetam a correção do solver, mas afetam a
+eficiência — cláusulas desnecessárias aumentam o espaço de propagação
+sem adicionar informação.</p>
+<p>Uma formalização alternativa usaria <strong>codificação
+binária</strong> das variáveis: em vez de <code>N²</code> booleanos (um
+por célula), codificar a posição da estrela em cada linha como
+<code>log₂N</code> bits. Isso reduziria o número de variáveis de
+<code>N²</code> para <code>N·log₂N</code>, mas exigiria cláusulas de
+decodificação adicionais (transformação de Tseitin). Em problemas desta
+escala o tradeoff não favorece a codificação binária; a one-hot é mais
+natural para os solvers DPLL/CDCL modernos, que exploram a estrutura de
+cláusulas curtas para propagar com eficiência.</p>
+<h3 id="conclusão">5.6 Conclusão</h3>
+<p>A formalização do Star Battle em FNC é direta e compacta. As cinco
+famílias de cláusulas mapeiam um-a-um as regras do puzzle: três cobrem a
+bijeção linha-coluna-região, uma impõe a não-adjacência e uma ancora a
+existência das estrelas. A redução do <code>at-least-one</code> por
+casas-dos-pombos confirma que a fórmula mínima é estritamente menor que
+a ingênua, com mesma semântica.</p>
+<p>Os experimentos mostram que instâncias pequenas (N ≤ 5) são decididas
+por propagação pura, enquanto N=6 já exige busca com backtracking. O
+comportamento do kissat ilustra concretamente a diferença entre
+inferência (BCP) e busca (DPLL): as instâncias UNSAT foram refutadas sem
+explorar nenhuma alternativa, e as SAT menores foram resolvidas sem
+nenhum backtrack — apenas o 6×6 cruzou para o regime de busca.</p>
+<hr />
+<h2 id="referências">Referências</h2>
+<p>[1] Avigad, J. <em>Mathematical Logic and Computation</em>. Cambridge
+University Press, 2022.</p>
+<p>[2] Biere, A.; Heule, M.; van Maaren, H.; Walsh, T. <em>Handbook of
+Satisfiability</em>. IOS Press, 2021. 2ª ed.</p>
+<p>[3] Biere, A. <em>Kissat SAT Solver</em>. Disponível em:
+https://github.com/arminbiere/kissat</p>
+<hr />
+<h2 id="anexos">Anexos</h2>
+<h3 id="a.-conteúdo-do-repositório">A. Conteúdo do repositório</h3>
+<pre><code>src/gerador.py                  — gerador de instâncias DIMACS
+docs/construcao/
+  formalizacao.md               — derivação das famílias de cláusulas
+  experimentos.md               — notas dos experimentos
+  grid_01_4x4_sat.txt           — layout das instâncias
+  grid_02_4x4_unsat.txt
+  grid_03_5x5_sat.txt
+  grid_04_5x5_unsat.txt
+  grid_05_6x6_sat.txt
+docs/entrega/
+  instancias/                   — arquivos .cnf gerados
+  saidas/                       — saída completa do kissat</code></pre>
+</body>
+</html>

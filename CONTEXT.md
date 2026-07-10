@@ -57,7 +57,7 @@ conteúdo. `docs/aprendizado/` é gitignored: a nota-sombra é minha, não é en
 
 ## Onde está / próximo passo
 ```
-Aprender ✓ → Formalizar Star Battle ✓ → Gerador DIMACS ✓ → Experimentos SAT/UNSAT (próximo) → Relatório
+Aprender ✓ → Formalizar ✓ → Gerador ✓ → Experimentos ✓ → Relatório ✓ → Publicar + Apresentação (próximo)
 ```
 - **Aprender ✓** — CNF→SAT rodou via `/aprender`; formalizei coloração de grafos e
   Sudoku do zero e derivei a codificação mínima. Nota-sombra em `docs/aprendizado/`.
@@ -66,28 +66,35 @@ Aprender ✓ → Formalizar Star Battle ✓ → Gerador DIMACS ✓ → Experimen
   `docs/construcao/formalizacao.md` (base da Seção 2 do relatório + spec do gerador).
 - **Gerador DIMACS ✓** (2026-07-10, loop guiado) — `src/gerador.py`; recebe grid N×N
   de IDs em `.txt`, emite DIMACS CNF na saída padrão. Validado no kissat com grid 4×4.
-- **Próximo: experimentos SAT/UNSAT** — construir 2–3 instâncias reais de Star Battle
-  (ao menos uma SAT e uma UNSAT), rodar no kissat, registrar saída e análise.
+- **Experimentos SAT/UNSAT ✓** (2026-07-10) — 5 instâncias (3 SAT + 2 UNSAT; N=4,5,6).
+  Análise em `docs/construcao/experimentos.md`. CNFs em `docs/entrega/instancias/`,
+  saídas em `docs/entrega/saidas/`.
+- **Relatório ✓** (2026-07-10) — `docs/entrega/relatorio.md` + `relatorio.pdf`, 9 páginas.
+  5 seções conforme enunciado. Repositório: https://github.com/pedr0-gomes/formalizacao-sat
 
 ## Decisões / pendências
 - ~~**Stack do gerador**~~ — **Python** (decidido 2026-07-09).
 - ~~**Formato do mapa de regiões**~~ — **grid N×N de IDs em `.txt`** (decidido 2026-07-09). Cada linha tem N inteiros separados por espaço; o ID da região é o valor da célula.
 - ~~**SAT solver — a escolher.**~~ — **kissat** (decidido 2026-07-10). `sudo apt install kissat`; uso: `python3 src/gerador.py grid.txt | kissat`.
-- **Instâncias — construir 2–3 layouts de região** (ao menos uma SAT e uma UNSAT) pros
-  experimentos. É dado, não técnica.
+- ~~**Instâncias — construir 2–3 layouts de região**~~ — **5 instâncias criadas (2026-07-10)**:
+  grid_01_4x4_sat, grid_02_4x4_unsat, grid_03_5x5_sat, grid_04_5x5_unsat, grid_05_6x6_sat.
 - ~~**Email pro professor** + confirmação do problema~~ — **resolvido por Pedro em
   2026-07-04**. Star Battle está de pé; administrativo fora do caminho crítico.
 
 ## ▶ Retomar
-**Etapa [3] — Experimentos SAT/UNSAT.**
+**Próxima sessão — fechar tudo (só restará a apresentação):**
+1. Criar `README.md` com instruções de uso (exigido pelo enunciado, §2 item 4)
+2. Commitar tudo que está unstaged (grids, experimentos, relatório, PDF, CONTEXT.md)
+3. Push para https://github.com/pedr0-gomes/formalizacao-sat
 
-Gerador concluído em `src/gerador.py`. Kissat instalado. Comando:
-`python3 src/gerador.py <grid.txt> | kissat`
+**Depois disso:** só falta a apresentação (20 min, 10% da nota).
 
-**O que falta para os experimentos:**
-- Construir 2–3 grids reais de Star Battle em `docs/construcao/` (arquivo `.txt`)
-- `docs/construcao/grid_4x4.txt` já existe — 4 regiões 2×2, deu SAT; serve de baseline.
-- Para UNSAT: colocar duas regiões inteiramente na mesma coluna (ambas precisam de estrela
-  naquela coluna → viola at-most-one por coluna). Exemplo: regiões 1 e 2 só em coluna 1.
-- Registrar saída do kissat: resultado, modelo decodificado, `conflicts` e `process-time`
-- Comparar instâncias (dificuldade, tamanho)
+<!-- retomar:auto:start -->
+## ▶ Retomar
+Próxima sessão fecha tudo: criar README.md, fazer os commits organizados e push para https://github.com/pedr0-gomes/formalizacao-sat — depois só a apresentação.
+
+- **Sessão (2026-07-10 10:17, auto):** Criados 5 grids de experimento, rodado kissat em todos, escrita análise em `docs/construcao/experimentos.md`, redigido relatório completo em `docs/entrega/relatorio.md` (5 seções, enunciado cumprido) e gerado PDF `docs/entrega/relatorio.pdf` (9 páginas). CONTEXT.md atualizado refletindo Relatório ✓.
+- **Decisões da sessão:** PDF sem data/path no cabeçalho, Anexo removido (só trechos de código, não o fonte completo — conforme enunciado); repositório público em https://github.com/pedr0-gomes/formalizacao-sat.
+- **Arquivos quentes:** `docs/entrega/relatorio.md` — entregável principal; `docs/entrega/relatorio.pdf` — PDF final (9 p.); `docs/construcao/experimentos.md` — análise dos 5 experimentos; `CONTEXT.md` — atualizado nesta sessão.
+- **Fila de destilação (aplicar com Pedro):** [README.md] criar na raiz — exigido pelo enunciado (Seção 2, item 4: "repositório Git com histórico de commits e um README com instruções de uso"); pendente para próxima sessão junto com os commits.
+<!-- retomar:auto:end -->

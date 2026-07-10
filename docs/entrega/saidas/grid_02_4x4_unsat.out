@@ -1,0 +1,116 @@
+c ---- [ banner ] ------------------------------------------------------------
+c
+c Kissat SAT Solver
+c 
+c Copyright (c) 2021-2024 Armin Biere University of Freiburg
+c Copyright (c) 2019-2021 Armin Biere Johannes Kepler University Linz
+c 
+c Version 4.0.2-1 debian
+c gcc (Debian 14.2.0-14) 14.2.0 -W -Wall -ggdb3 -DEMBEDDED -DLOGGING -DMETRICS -g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/kissat-4.0.2=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -D_DEFAULT_SOURCE -Wdate-time -D_FORTIFY_SOURCE=2
+c
+c ---- [ parsing ] -----------------------------------------------------------
+c
+c opened and reading DIMACS file:
+c
+c   docs/entrega/instancias/grid_02_4x4_unsat.cnf
+c
+c parsed 'p cnf 16 130' header
+c closing input after reading 1182 bytes (1 KB)
+c finished parsing after 0.00 seconds
+c
+c ---- [ solving ] -----------------------------------------------------------
+c
+c seconds switched rate     size/glue tier1 binary   remaining
+c        MB reductions conflicts size  tier2 irredundant
+c         level restarts redundant glue  trail   variables
+c
+c *  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 126  4 16 100%
+c (  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 126  4 16 100%
+c .  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0% 126  4 16 100%
+c =  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  74  2  4 25%
+c )  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  74  2  5 31%
+c 0  0.00  4 0 0 0  0 0   0   0 0.0 0 0 0 0 0%  74  2  5 31%
+c
+c ---- [ result ] ------------------------------------------------------------
+c
+s UNSATISFIABLE
+c
+c ---- [ profiling ] ---------------------------------------------------------
+c
+c           0.00   66.44 %  parse
+c           0.00   18.32 %  preprocess
+c           0.00   14.37 %  probe
+c           0.00    7.59 %  sweep
+c           0.00    5.40 %  congruence
+c           0.00    0.82 %  lucky
+c           0.00    0.56 %  backbone
+c           0.00    0.00 %  search
+c           0.00    0.00 %  simplify
+c =============================================
+c           0.00  100.00 %  total
+c
+c ---- [ statistics ] --------------------------------------------------------
+c
+c arena_enlarged:                           3              100 %  resize
+c arena_garbage:                           64                0 %  resident set
+c arena_resized:                            3                0    interval
+c clauses_deleted:                         54               41 %  added
+c conflicts:                                0                0.00 per second
+c congruent_arity:                         48                3.00 per gate
+c congruent_arity_ands:                    48                3.00 per AND
+c congruent_collisions:                    31                2.07 per lookup
+c congruent_collisions_find:               18               58 %  collisions
+c congruent_collisions_index:              13               42 %  collisions
+c congruent_indexed:                       16                1.00 per gate
+c congruent_lookups:                       15                0.94 per gate
+c congruent_lookups_find:                  15              100 %  lookups
+c decisions:                                0                0.00 per conflict
+c defragmentations:                         1                0    interval
+c dense_propagations:                       8                4 %  propagations
+c dense_ticks:                             20                4 %  ticks
+c kitten_conflicts:                         6                0.35 per solved
+c kitten_decisions:                        53                3.12 per solved
+c kitten_flip:                             72 
+c kitten_flipped:                          14               19 %  flip
+c kitten_sat:                               9               53 %  solved
+c kitten_unsat:                             8               47 %  solved
+c probing_propagations:                   194               96 %  propagations
+c propagations:                           202            65862    per second
+c score_decisions:                          0                0 %  decision
+c sweep_clauses:                           93               46.50 per sweep_variables
+c sweep_depth:                              4                2.00 per sweep_variables
+c sweep_environment:                       26               13.00 per sweep_variables
+c sweep_fixed_backbone:                     1                0.50 per sweep_variables
+c sweep_flip_backbone:                     54               27.00 per sweep_variables
+c sweep_flipped_backbone:                  10               19 %  sweep_flip_backbone
+c sweep_flip_equivalences:                  6                3.00 per sweep_variables
+c sweep_sat:                                9               53 %  sweep_solved
+c sweep_sat_backbone:                       4               40 %  sweep_solved_backbone
+c sweep_sat_equivalences:                   3               60 %  sweep_solved_equivalences
+c sweep_solved_backbone:                   10               59 %  sweep_solved
+c sweep_solved_equivalences:                5               29 %  sweep_solved
+c sweep_unsat:                              8               47 %  sweep_solved
+c sweep_unsat_backbone:                     6               60 %  sweep_solve_backbone
+c sweep_unsat_equivalences:                 2               40 %  sweep_solve_equivalences
+c sweep_variables:                          2               12 %  variables
+c switched:                                 0                0    interval
+c
+c ---- [ checker ] -----------------------------------------------------------
+c
+c checker_added:                          200              100 %  
+c checker_checked:                         82               41 %  added
+c checker_removed:                        123               62 %  added
+c
+c ---- [ glue usage ] --------------------------------------------------------
+c
+c no clauses used at all
+c
+c ---- [ resources ] ---------------------------------------------------------
+c
+c maximum-resident-set-size:          4034560 bytes          4 MB
+c max-allocated:                        32371 bytes          1 %
+c process-time:                                              0.00 seconds
+c
+c ---- [ shutting down ] -----------------------------------------------------
+c
+c exit 20
