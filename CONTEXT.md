@@ -57,7 +57,7 @@ conteúdo. `docs/aprendizado/` é gitignored: a nota-sombra é minha, não é en
 
 ## Onde está / próximo passo
 ```
-Aprender ✓ → Formalizar ✓ → Gerador ✓ → Experimentos ✓ → Relatório ✓ → Publicar + Apresentação (próximo)
+Aprender ✓ → Formalizar ✓ → Gerador ✓ → Experimentos ✓ → Relatório ✓ → Publicar ✓ → Expor (em andamento)
 ```
 - **Aprender ✓** — CNF→SAT rodou via `/aprender`; formalizei coloração de grafos e
   Sudoku do zero e derivei a codificação mínima. Nota-sombra em `docs/aprendizado/`.
@@ -80,21 +80,20 @@ Aprender ✓ → Formalizar ✓ → Gerador ✓ → Experimentos ✓ → Relató
   grid_01_4x4_sat, grid_02_4x4_unsat, grid_03_5x5_sat, grid_04_5x5_unsat, grid_05_6x6_sat.
 - ~~**Email pro professor** + confirmação do problema~~ — **resolvido por Pedro em
   2026-07-04**. Star Battle está de pé; administrativo fora do caminho crítico.
+- **Expor Post #5** (em andamento, 2026-07-13) — tema: redundância do ao-menos-um.
+  Modelo: narrativa de descoberta. Andaime entregue. Notion:
+  https://app.notion.com/p/39cab645e3bb810da00ec8d11a1f8aea
 
 ## ▶ Retomar
-**Próxima sessão — fechar tudo (só restará a apresentação):**
-1. Criar `README.md` com instruções de uso (exigido pelo enunciado, §2 item 4)
-2. Commitar tudo que está unstaged (grids, experimentos, relatório, PDF, CONTEXT.md)
-3. Push para https://github.com/pedr0-gomes/formalizacao-sat
-
-**Depois disso:** só falta a apresentação (20 min, 10% da nota).
+Entrega acadêmica fechada. Apresentação pendente (20 min, 10% da nota).
+Expor Post #5 em andamento — próximo passo: Pedro preenche `[VOZ]` e `[TESE]` na página do Notion, depois Claude critica.
 
 <!-- retomar:auto:start -->
 ## ▶ Retomar
-Próxima sessão fecha tudo: criar README.md, fazer os commits organizados e push para https://github.com/pedr0-gomes/formalizacao-sat — depois só a apresentação.
+Entrega acadêmica fechada. Expor Post #5 em andamento.
 
-- **Sessão (2026-07-10 10:17, auto):** Criados 5 grids de experimento, rodado kissat em todos, escrita análise em `docs/construcao/experimentos.md`, redigido relatório completo em `docs/entrega/relatorio.md` (5 seções, enunciado cumprido) e gerado PDF `docs/entrega/relatorio.pdf` (9 páginas). CONTEXT.md atualizado refletindo Relatório ✓.
-- **Decisões da sessão:** PDF sem data/path no cabeçalho, Anexo removido (só trechos de código, não o fonte completo — conforme enunciado); repositório público em https://github.com/pedr0-gomes/formalizacao-sat.
-- **Arquivos quentes:** `docs/entrega/relatorio.md` — entregável principal; `docs/entrega/relatorio.pdf` — PDF final (9 p.); `docs/construcao/experimentos.md` — análise dos 5 experimentos; `CONTEXT.md` — atualizado nesta sessão.
-- **Fila de destilação (aplicar com Pedro):** [README.md] criar na raiz — exigido pelo enunciado (Seção 2, item 4: "repositório Git com histórico de commits e um README com instruções de uso"); pendente para próxima sessão junto com os commits.
+- **Sessão (2026-07-13, auto):** Post #5 do Expor iniciado — tema: redundância do ao-menos-um no Star Battle. Arco aprovado por Pedro. Andaime entregue. Página no Notion criada: https://app.notion.com/p/39cab645e3bb810da00ec8d11a1f8aea
+- **Decisões da sessão:** modelo de escrita = narrativa de descoberta (experimental, primeiro de novo eixo); audiência começa do zero; um modelo por projeto para consistência (marca isso → destilar-transversal).
+- **Próximo passo (escrita):** Pedro reescreve os dois blocos em aberto na voz dele — `[VOZ]` (por que escreveu os 3 ao-menos-um) e `[TESE]` (o que a descoberta revelou). Depois Claude critica sem reescrever.
+- **Fila de destilação (aplicar com Pedro):** vazia
 <!-- retomar:auto:end -->
