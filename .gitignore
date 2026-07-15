@@ -21,3 +21,6 @@ bin/
 
 # Logs
 *.log
+
+# Handoff automático de sessão (transitório, regenera todo SessionEnd)
+.retomar-auto

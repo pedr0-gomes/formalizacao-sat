@@ -88,12 +88,3 @@ Aprender ✓ → Formalizar ✓ → Gerador ✓ → Experimentos ✓ → Relató
 Entrega acadêmica fechada. Apresentação pendente (20 min, 10% da nota).
 Expor Post #5 em andamento — próximo passo: Pedro preenche `[VOZ]` e `[TESE]` na página do Notion, depois Claude critica.
 
-<!-- retomar:auto:start -->
-## ▶ Retomar
-Entrega acadêmica fechada. Expor Post #5 em andamento.
-
-- **Sessão (2026-07-13, auto):** Post #5 do Expor iniciado — tema: redundância do ao-menos-um no Star Battle. Arco aprovado por Pedro. Andaime entregue. Página no Notion criada: https://app.notion.com/p/39cab645e3bb810da00ec8d11a1f8aea
-- **Decisões da sessão:** modelo de escrita = narrativa de descoberta (experimental, primeiro de novo eixo); audiência começa do zero; um modelo por projeto para consistência (marca isso → destilar-transversal).
-- **Próximo passo (escrita):** Pedro reescreve os dois blocos em aberto na voz dele — `[VOZ]` (por que escreveu os 3 ao-menos-um) e `[TESE]` (o que a descoberta revelou). Depois Claude critica sem reescrever.
-- **Fila de destilação (aplicar com Pedro):** vazia
-<!-- retomar:auto:end -->
